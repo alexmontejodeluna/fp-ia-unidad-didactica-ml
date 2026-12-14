@@ -1,5 +1,8 @@
 # Unidad Didáctica FP · IA y Big Data (Módulo 5072): Fuga de Datos, Costes y Sesgos
 
+[![Tests](https://github.com/alexmontejodeluna/fp-ia-unidad-didactica-ml/actions/workflows/tests.yml/badge.svg)](https://github.com/alexmontejodeluna/fp-ia-unidad-didactica-ml/actions/workflows/tests.yml)
+[![Licencia: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Material docente listo para el aula** (12 horas, 6 sesiones × 2 h) alineado con el **Curso de Especialización en Inteligencia Artificial y Big Data** (FP de Grado Superior). Combina programación didáctica oficial, prácticas en Python con plantillas iniciales (*starter*) y soluciones de referencia, rúbrica analítica JSON/Markdown, verificador automático de contratos de código y un *benchmark* reproducible con datos 100 % sintéticos.
 
 ![Resultados reproducibles de la Unidad Didáctica del Módulo 5072](assets/ud_ml_leakage_overview.png)
