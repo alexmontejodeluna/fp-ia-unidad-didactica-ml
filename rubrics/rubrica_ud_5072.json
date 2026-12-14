@@ -1,0 +1,154 @@
+{
+  "unidad_didactica": "Evaluación rigurosa, fuga de datos, matriz de costes y sesgos en Aprendizaje Automático",
+  "normativa": {
+    "real_decreto_creacion": "Real Decreto 279/2021, de 20 de abril (BOE-A-2021-7686)",
+    "real_decreto_modificacion": "Real Decreto 497/2024, de 21 de mayo (BOE-A-2024-10682)",
+    "ordenacion_general": "Ley Orgánica 3/2022 y Real Decreto 659/2023",
+    "modulo_principal": "5072. Sistemas de Aprendizaje Automático (5 ECTS; 50 h básicas estatales / 90 h currículo autonómico completo)",
+    "modulo_transversal": "5071. Modelos de Inteligencia Artificial (RA6: principios legales, éticos y sesgos)"
+  },
+  "duracion_horas": 12,
+  "escala_total": 10.0,
+  "criterios": [
+    {
+      "id": "C1_particion_y_pipeline",
+      "titulo": "Partición temporal y prevención de fuga de datos (Pipeline)",
+      "ra_ce_boe": ["5072.RA3.b", "5072.RA3.c", "5072.RA3.g"],
+      "peso_puntos": 2.0,
+      "niveles": [
+        {
+          "nivel": "Insuficiente",
+          "puntos": 0.0,
+          "descriptor": "Usa partición aleatoria sobre serie temporal, incluye la variable post-evento o ajusta imputación/escalado antes de dividir."
+        },
+        {
+          "nivel": "Suficiente",
+          "puntos": 0.6,
+          "descriptor": "Elimina la variable post-evento o aplica partición temporal, pero mantiene fuga de preprocesado o mezcla validación y test."
+        },
+        {
+          "nivel": "Notable",
+          "puntos": 1.4,
+          "descriptor": "Aplica partición temporal estricta (train/val/test) y Pipeline encapsulado, con imprecisión menor en columnas categóricas o documentación."
+        },
+        {
+          "nivel": "Sobresaliente",
+          "puntos": 2.0,
+          "descriptor": "Partición temporal estricta sin solapamiento, exclusión justificada de variables post-evento y Pipeline completo ajustado exclusivamente en train."
+        }
+      ]
+    },
+    {
+      "id": "C2_metricas_desbalanceo",
+      "titulo": "Selección e interpretación de métricas en clases desbalanceadas",
+      "ra_ce_boe": ["5072.RA3.d", "5072.RA6.a"],
+      "peso_puntos": 2.0,
+      "niveles": [
+        {
+          "nivel": "Insuficiente",
+          "puntos": 0.0,
+          "descriptor": "Evalúa únicamente con accuracy global sin analizar la clase minoritaria ni la calibración."
+        },
+        {
+          "nivel": "Suficiente",
+          "puntos": 0.6,
+          "descriptor": "Calcula ROC-AUC o F1, pero confunde métrica aparente con generalización futura o ignora PR-AUC."
+        },
+        {
+          "nivel": "Notable",
+          "puntos": 1.4,
+          "descriptor": "Reporta PR-AUC, ROC-AUC, Recall y Precisión en validación y test futuro con interpretación adecuada del desbalanceo."
+        },
+        {
+          "nivel": "Sobresaliente",
+          "puntos": 2.0,
+          "descriptor": "Contrasta PR-AUC, ROC-AUC y Brier Score entre entorno aparente y holdout futuro, explicando el colapso de la fuga."
+        }
+      ]
+    },
+    {
+      "id": "C3_umbral_y_costes",
+      "titulo": "Calibración del umbral de decisión con matriz de costes asimétrica",
+      "ra_ce_boe": ["5072.RA3.e", "5072.RA3.h"],
+      "peso_puntos": 2.0,
+      "niveles": [
+        {
+          "nivel": "Insuficiente",
+          "puntos": 0.0,
+          "descriptor": "Deja el umbral por defecto (0,50) o ajusta el umbral directamente sobre el conjunto de test futuro."
+        },
+        {
+          "nivel": "Suficiente",
+          "puntos": 0.6,
+          "descriptor": "Ajusta el umbral en validación por F1 sin incorporar los costes económicos de FN y FP."
+        },
+        {
+          "nivel": "Notable",
+          "puntos": 1.4,
+          "descriptor": "Calibra el umbral en validación minimizando el coste esperado (FN/FP) y lo congela al evaluar en test futuro."
+        },
+        {
+          "nivel": "Sobresaliente",
+          "puntos": 2.0,
+          "descriptor": "Calibra el umbral óptimo en validación, lo congela en holdout futuro, cuantifica el ahorro frente a 0,50 y analiza la sensibilidad al coste."
+        }
+      ]
+    },
+    {
+      "id": "C4_auditoria_sesgos_etica",
+      "titulo": "Auditoría de disparidad por subgrupos y cumplimiento ético-legal",
+      "ra_ce_boe": ["5071.RA6.b", "5071.RA6.d", "5071.RA6.e", "5071.RA6.f"],
+      "peso_puntos": 2.0,
+      "niveles": [
+        {
+          "nivel": "Insuficiente",
+          "puntos": 0.0,
+          "descriptor": "No desagrega métricas por subgrupo ni identifica riesgos de sesgo o privacidad."
+        },
+        {
+          "nivel": "Suficiente",
+          "puntos": 0.6,
+          "descriptor": "Calcula métricas globales por grupo pero omite brechas de TPR/FNR o no analiza sus causas."
+        },
+        {
+          "nivel": "Notable",
+          "puntos": 1.4,
+          "descriptor": "Mide TPR, FPR y FNR por segmento en holdout futuro y cuantifica la brecha de igualdad de oportunidades."
+        },
+        {
+          "nivel": "Sobresaliente",
+          "puntos": 2.0,
+          "descriptor": "Audita disparidades por subgrupo, evalúa mitigación calibrada en validación y documenta el compromiso entre equidad y coste operativo."
+        }
+      ]
+    },
+    {
+      "id": "C5_justificacion_tecnica",
+      "titulo": "Trazabilidad, reproducibilidad y defensa técnica oral/escrita",
+      "ra_ce_boe": ["5072.RA6.a", "5072.RA6.b"],
+      "peso_puntos": 2.0,
+      "niveles": [
+        {
+          "nivel": "Insuficiente",
+          "puntos": 0.0,
+          "descriptor": "Código sin semilla reproducible, conclusiones contradictorias con los números o sin verificación básica."
+        },
+        {
+          "nivel": "Suficiente",
+          "puntos": 0.6,
+          "descriptor": "Resultados reproducibles parcialmente, pero sin justificar limitaciones del conjunto sintético ni decisiones de negocio."
+        },
+        {
+          "nivel": "Notable",
+          "puntos": 1.4,
+          "descriptor": "Código limpio y reproducible con pruebas unitarias en verde y argumentación coherente."
+        },
+        {
+          "nivel": "Sobresaliente",
+          "puntos": 2.0,
+          "descriptor": "Entrega reproducible con semilla fija, pruebas automáticas superadas, limitaciones explicitadas y defensa rigurosa ante preguntas del docente."
+        }
+      ]
+    }
+  ]
+}

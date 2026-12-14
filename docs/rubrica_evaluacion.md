@@ -1,0 +1,13 @@
+# Rúbrica Analítica de Evaluación · Módulo 5072 (UD: Evaluación, Fuga de Datos, Costes y Sesgos)
+
+- **Escala total:** 10,0 puntos (5 criterios × 2,0 puntos cada uno).
+- **Fuente legible por máquina:** [`rubrics/rubrica_ud_5072.json`](../rubrics/rubrica_ud_5072.json).
+- **Niveles de desempeño:** Insuficiente (`0,0`), Suficiente (`0,6`), Notable (`1,4`), Sobresaliente (`2,0`).
+
+| Criterio | RA / CE BOE | Insuficiente (0,0) | Suficiente (0,6) | Notable (1,4) | Sobresaliente (2,0) |
+|---|---|---|---|---|---|
+| **C1. Partición temporal y Pipeline sin fuga** | `5072.RA3.b`, `c`, `g` | Split aleatorio sobre serie temporal, usa `dias_gestion_cobro` o escala antes de dividir. | Corrige la columna o el split, pero mantiene fuga de preprocesado o mezcla validación y test. | Split temporal estricto y `Pipeline` limpio, con detalle menor en categóricas o documentación. | Split `M1-M14 / M15-M18 / M19-M24`, exclusión justificada de la variable post-evento y `Pipeline` completo ajustado solo en train. |
+| **C2. Métricas en clases desbalanceadas** | `5072.RA3.d`, `5072.RA6.a` | Solo evalúa con `accuracy` global. | Calcula ROC-AUC o F1, pero ignora PR-AUC o confunde métrica aparente con futuro. | Reporta PR-AUC, ROC-AUC, Recall y Precisión en validación y futuro con análisis correcto. | Contrasta PR-AUC, ROC-AUC y Brier entre entorno aparente y holdout futuro explicando el colapso de la fuga. |
+| **C3. Calibración del umbral por costes** | `5072.RA3.e`, `5072.RA3.h` | Mantiene umbral `0,50` o ajusta el umbral mirando el conjunto de test futuro. | Optimiza F1 en validación sin incorporar la matriz económica FN/FP. | Minimiza el coste esperado (FN/FP) en validación y congela el umbral para test futuro. | Optimiza en validación, congela en futuro, cuantifica ahorro frente a `0,50` y analiza sensibilidad FN/FP. |
+| **C4. Auditoría de sesgos y ética** | `5071.RA6.b`, `d`, `e`, `f` | No desagrega métricas por subgrupo ni analiza riesgos éticos o legales. | Solo reporta métricas globales por grupo sin brechas de TPR/FNR ni causa. | Mide TPR, FPR y FNR por subgrupo en futuro y calcula la brecha de igualdad de oportunidades. | Audita subgrupos, calibra mitigación en validación y justifica el compromiso entre equidad y coste operativo. |
+| **C5. Trazabilidad y defensa técnica** | `5072.RA6.a`, `5072.RA6.b` | Código sin semilla reproducible o explicación incompatible con los resultados. | Resultados parcialmente reproducibles sin documentar limitaciones del dataset sintético. | Código limpio, semilla fija, pruebas en verde y justificación técnica coherente. | Reproducibilidad total, pruebas superadas, limitaciones explícitas y defensa oral sólida de decisiones y riesgos. |

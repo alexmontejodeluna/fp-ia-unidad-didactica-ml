@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "dataset_type": "100% sintético (facturas B2B PYME simuladas)",
+    "seed": 2026,
+    "n_rows": 2400,
+    "months_range": [
+      1,
+      24
+    ],
+    "overall_positive_rate": 0.1271
+  },
+  "lab1_leakage": {
+    "train_rows": 1400,
+    "val_rows": 400,
+    "test_rows": 600,
+    "train_positive_rate": 0.1043,
+    "test_positive_rate": 0.16,
+    "broken_apparent": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier": 0.0003,
+      "recall": 1.0,
+      "precision": 1.0,
+      "f1": 1.0
+    },
+    "broken_deployed_future": {
+      "roc_auc": 0.7463,
+      "pr_auc": 0.4529,
+      "brier": 0.1594,
+      "recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0
+    },
+    "preprocessing_leak_val": {
+      "roc_auc": 0.7755,
+      "pr_auc": 0.5131,
+      "brier": 0.1071,
+      "recall": 0.1746,
+      "precision": 0.8462,
+      "f1": 0.2895
+    },
+    "preprocessing_leak_future": {
+      "roc_auc": 0.7714,
+      "pr_auc": 0.5077,
+      "brier": 0.1074,
+      "recall": 0.2188,
+      "precision": 0.75,
+      "f1": 0.3387
+    },
+    "clean_pipeline_val": {
+      "roc_auc": 0.7756,
+      "pr_auc": 0.5123,
+      "brier": 0.1071,
+      "recall": 0.1746,
+      "precision": 0.8462,
+      "f1": 0.2895
+    },
+    "clean_pipeline_future": {
+      "roc_auc": 0.7716,
+      "pr_auc": 0.508,
+      "brier": 0.1074,
+      "recall": 0.2083,
+      "precision": 0.7407,
+      "f1": 0.3252
+    },
+    "leakage_pr_auc_drop": 0.5471,
+    "clean_vs_broken_future_pr_auc_gain": 0.0551
+  },
+  "lab2_cost_threshold": {
+    "cost_matrix": {
+      "fn_eur": 900.0,
+      "fp_eur": 120.0
+    },
+    "bayes_theoretical_threshold": 0.1176,
+    "default_050_future": {
+      "threshold": 0.5,
+      "tp": 20,
+      "fp": 7,
+      "tn": 497,
+      "fn": 76,
+      "recall": 0.2083,
+      "precision": 0.7407,
+      "f1": 0.3252,
+      "total_cost_eur": 69240.0,
+      "cost_per_invoice_eur": 115.4
+    },
+    "f1_tuned_val_future": {
+      "threshold": 0.18,
+      "tp": 54,
+      "fp": 96,
+      "tn": 408,
+      "fn": 42,
+      "recall": 0.5625,
+      "precision": 0.36,
+      "f1": 0.439,
+      "total_cost_eur": 49320.0,
+      "cost_per_invoice_eur": 82.2
+    },
+    "cost_calibrated_val_future": {
+      "threshold": 0.11,
+      "tp": 70,
+      "fp": 183,
+      "tn": 321,
+      "fn": 26,
+      "recall": 0.7292,
+      "precision": 0.2767,
+      "f1": 0.4011,
+      "total_cost_eur": 45360.0,
+      "cost_per_invoice_eur": 75.6
+    },
+    "savings_vs_default_eur": 23880.0,
+    "savings_vs_default_pct": 34.49
+  },
+  "lab3_bias_audit": {
+    "group_column": "zona_geografica",
+    "global_threshold_audit_future": {
+      "groups": {
+        "A_metropolitana": {
+          "n": 389,
+          "positive_rate": 0.1671,
+          "threshold": 0.11,
+          "tpr": 0.7077,
+          "fnr": 0.2923,
+          "fpr": 0.3395,
+          "selection_rate": 0.401,
+          "cost_eur": 30300.0
+        },
+        "B_rural_industrial": {
+          "n": 211,
+          "positive_rate": 0.1469,
+          "threshold": 0.11,
+          "tpr": 0.7742,
+          "fnr": 0.2258,
+          "fpr": 0.4056,
+          "selection_rate": 0.4597,
+          "cost_eur": 15060.0
+        }
+      },
+      "equal_opportunity_tpr_gap": 0.0665,
+      "fpr_gap": 0.066,
+      "total_cost_eur": 45360.0
+    },
+    "equal_opportunity_mitigated_future": {
+      "groups": {
+        "A_metropolitana": {
+          "n": 389,
+          "positive_rate": 0.1671,
+          "threshold": 0.11,
+          "tpr": 0.7077,
+          "fnr": 0.2923,
+          "fpr": 0.3395,
+          "selection_rate": 0.401,
+          "cost_eur": 30300.0
+        },
+        "B_rural_industrial": {
+          "n": 211,
+          "positive_rate": 0.1469,
+          "threshold": 0.115,
+          "tpr": 0.7742,
+          "fnr": 0.2258,
+          "fpr": 0.3778,
+          "selection_rate": 0.436,
+          "cost_eur": 14460.0
+        }
+      },
+      "equal_opportunity_tpr_gap": 0.0665,
+      "fpr_gap": 0.0383,
+      "total_cost_eur": 44760.0
+    },
+    "tpr_gap_delta": 0.0,
+    "cost_delta_eur": -600.0
+  }
+}
